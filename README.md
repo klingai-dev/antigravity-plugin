@@ -4,7 +4,9 @@ Create images and videos from Antigravity chat with your Kling AI Global account
 
 ## Quick start
 
-To have Antigravity install and connect the plugin, paste this prompt into its chat.
+Kling AI is listed in the [Antigravity Partner Marketplace](https://antigravity.google/docs/marketplace/?plugin=kling-ai#browse-marketplace-plugins). In the Antigravity CLI, install it with `agy plugin install kling-ai@antigravity-plugins-partners`. Marketplace installation requires an active `agy` sign-in session.
+
+To install directly from GitHub and have Antigravity connect the plugin, paste this prompt into its chat.
 
 ```text
 Help me install the Kling AI plugin for Google Antigravity. Run:
