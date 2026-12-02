@@ -2,6 +2,8 @@
 
 在 Google Antigravity 中用自然语言生成或编辑图片、生成视频、复用主体，并查询任务进度和灵感值。本插件连接 `klingai.com` 的国内版账号，内置远程 MCP 配置和三个 Skill。
 
+处理创作请求时，插件会先获取完整的工具声明并查询可用的远程工作流目录，纯文本策划也遵循这一流程。如果搜索无结果、结果被截断或工具声明不完整，插件会暂停工作流选择。
+
 若你的账号在 `kling.ai`，请选择本仓库的 [国际版 `main` 分支](https://github.com/klingai-dev/antigravity-plugin/tree/main)。两区的账号、灵感值和任务各自独立。
 
 [可灵 MCP & CLI 官方使用指南（国内版）](https://klingai.com/app/mcp/guide)

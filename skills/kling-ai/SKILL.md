@@ -10,6 +10,16 @@ Use only the remote China MCP configured in this plugin's `mcp_config.json` at `
 
 ## Request routing
 
+First check submission state. Query a known `generationId` on its original connection and pause an attempted submission with no confirmed ID. Continue an active `direct`, `bundled`, or `remote` route with its existing package version and stage. Direct execution requires the user's explicit request to preserve a completed plan and skip creative workflows.
+
+For a new creative objective, including a text-only prompt, storyboard, or advertising plan:
+
+1. Obtain the configured connection's complete tool declarations, including all pagination. A search miss, similar-tool result, truncated result, or incomplete declaration cannot establish that `skill_catalog` is absent. If complete declarations cannot be obtained, preserve the request, report the limitation, and pause routing before bundled creative steps.
+2. When the declarations include `skill_catalog`, call it without `id` or `path` before matching or drafting. Only an exact ID supplied by the user permits a first call with `id`; an example ID in a tool description, a remembered ID, or an inferred match still requires the list call. If the catalog is absent from complete declarations or a successful list has no match, use the bundled route only when the user has not specified a remote workflow.
+3. Read the selected package and its required files using [creative workflow routing](references/workflow-routing.md). For text-only work, use the accessible catalog without initiating login or querying models/credits.
+
+A loaded remote package owns creative instructions and required file reads; stop applying bundled creative guidance and defaults for that objective. Direct execution preserves the original prompt and confirmed settings and performs only necessary execution checks. The creative steps and defaults below apply only to the bundled route. Routing does not authorize generation, uploads, or extra deliverables.
+
 - Identify whether the user wants creative writing, a generation proposal, a submission, or an existing-task query. Creative writing ends with the requested prompt or plan. A generation proposal uses live capability discovery and ends with the settings for review. Submit only after approval under the billing rules below.
 - For image prompts, creation, or editing, follow [kling-ai-generate-image](../kling-ai-generate-image/SKILL.md).
 - For video prompts, storyboards, missing-image next steps, generation, model selection or motion transfer, follow [kling-ai-generate-video](../kling-ai-generate-video/SKILL.md). For generation preparation, discover relevant entry points including pure-text omni; prompt-only work and requesting a missing asset do not need account queries.
