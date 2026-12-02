@@ -93,4 +93,4 @@ In Antigravity, install the plugin, authenticate, inspect the three Skills and K
 
 ## Source and format
 
-The Skills track [Kling AI for Claude Code at `ed12ef8`](https://github.com/klingai-tech/claude-plugin/tree/ed12ef8524580c07d53aabde8eb8fd11dccf65ff/skills). Version 1.4.0 uses the [Antigravity plugin format](https://antigravity.google/docs/build-plugins/) and [native MCP configuration](https://antigravity.google/docs/mcp/). MIT license.
+The Skills track [Kling AI for Claude Code at `ed12ef8`](https://github.com/klingai-tech/claude-plugin/tree/ed12ef8524580c07d53aabde8eb8fd11dccf65ff/skills). Version 1.4.1 uses the [Antigravity plugin format](https://antigravity.google/docs/build-plugins/) and [native MCP configuration](https://antigravity.google/docs/mcp/). MIT license.
