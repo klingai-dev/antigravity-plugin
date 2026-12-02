@@ -2,6 +2,8 @@
 
 Create images and videos from Antigravity chat with your Kling AI Global account. The plugin includes a connection to Kling's remote MCP server and three Skills for image generation, video generation, and managing subjects and tasks.
 
+Creative requests first discover the complete tool declarations and remote workflow catalog, including text-only plans. Search misses, truncated results and incomplete declarations pause routing instead of enabling local fallback.
+
 ## Quick start
 
 To have Antigravity install and connect the plugin, paste this prompt into its chat.
