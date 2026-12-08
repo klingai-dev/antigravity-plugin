@@ -16,6 +16,10 @@ For text-driven video, query `text_to_video`; for image-driven video or keyframe
 
 Host tool-name search must discover these candidates, not just the legacy entry point. Search results for `text_to_video` alone are not a complete tool inventory. Motion transfer must retain its subject-image and motion-source requirements. See [video model routing](../../kling-ai-generate-video/references/model-routing.md) before choosing a video model.
 
+## Audio candidates
+
+For new speech, dialogue, sound effects, ambience, or music generation, query `text_to_audio` when discovered; for modifying an existing completed professional Audio 1.0 work (`canEdit=true`), query `audio_edit`. Check `who_am_i` for the account's available audio models (such as `kling-audio-v1_0`), `mode` and `count` enums, `maxWeightedLength`, and `VOICE_ID` input slots. When binding a saved personal or official voice to a video in `omni_ref_video`, confirm that the chosen video model's `audio_*` slots declare `"VOICE_ID"` in `allowedInputTypes`. On the bundled route, see [kling-ai-generate-audio](../../kling-ai-generate-audio/SKILL.md).
+
 ## Selection and visibility
 
 - A user-specified available model takes precedence if it satisfies all required capabilities. Use [video model routing](../../kling-ai-generate-video/references/model-routing.md) for Kling 4.0 and Kling 4.0 Flash. For images, follow the [image model selection rules](../../kling-ai-generate-image/SKILL.md#mode-rules).

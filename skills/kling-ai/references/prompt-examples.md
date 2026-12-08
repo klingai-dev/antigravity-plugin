@@ -66,6 +66,18 @@ Element reuse:
 
 > Use my "Blue sneaker" Element in a product image. Check its resource type and model compatibility first, and tell me if another source image is required.
 
+Text-to-audio (professional mode with saved voice):
+
+> Browse my Kling AI voice library, pick a calm female narrator voice, and prepare a professional-mode Audio 1.0 generation where she says "Welcome to today's show" over soft piano music so we can download separated stems or edit it later.
+
+Audio edit and stem ZIP download:
+
+> Take the completed professional audio work from that task, replace the narrator with a warm male official voice saying the same line while keeping the soft piano background, and once it finishes give me the WAV four-track ZIP download.
+
+Personal voice creation and Omni video voice binding:
+
+> Create a reusable personal voice named "Brand Host" from my attached 10-second voice clip, then prepare a 5-second Kling 4.0 Omni Reference video where the character in my portrait image speaks using that saved voice ID.
+
 ## Prompt construction
 
 Prefer concrete direction in this order:

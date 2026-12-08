@@ -26,7 +26,7 @@ assert.deepEqual(plugin.author, { name: "Kling AI", url: "https://klingai.com/ap
 assert.equal(plugin.homepage, "https://klingai.com/app", "homepage");
 assert.equal(plugin.repository, "https://github.com/klingai-dev/antigravity-plugin", "repository");
 assert.equal(plugin.license, "MIT", "license");
-assert.deepEqual(plugin.keywords, ["kling-ai", "video-generation", "image-generation", "multimodal", "ai-video", "china"], "keywords");
+assert.deepEqual(plugin.keywords, ["kling-ai", "video-generation", "image-generation", "multimodal", "ai-video", "china", "audio-generation"], "keywords");
 assert.equal(plugin.$schema, "https://antigravity.google/schemas/v1/plugin.json");
 assert.equal(plugin.name, "kling-ai-cn");
 assert.ok(plugin.description.trim());
@@ -38,7 +38,7 @@ assert.ok(
 );
 assert.deepEqual(mcp, { mcpServers: { "kling-ai": { serverUrl: "https://klingai.com/mcp/plugin" } } });
 
-const skills = ["kling-ai", "kling-ai-generate-image", "kling-ai-generate-video"];
+const skills = ["kling-ai", "kling-ai-generate-image", "kling-ai-generate-video", "kling-ai-generate-audio"];
 for (const name of skills) {
   const path = `skills/${name}/SKILL.md`;
   const frontmatter = read(path).match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] ?? "";

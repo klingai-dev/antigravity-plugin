@@ -1,6 +1,6 @@
 # 可灵 AI 国内版 Antigravity 插件（Kling AI CN）
 
-在 Google Antigravity 中用自然语言生成或编辑图片、生成视频、复用主体，并查询任务进度和灵感值。本插件连接 `klingai.com` 的国内版账号，内置远程 MCP 配置和三个 Skill。
+在 Google Antigravity 中用自然语言生成或编辑图片、生成视频和音频、复用主体，并查询任务进度和灵感值。本插件连接 `klingai.com` 的国内版账号，内置远程 MCP 配置和四个 Skill。
 
 处理创作请求时，插件会先获取完整的工具声明并查询可用的远程工作流目录，纯文本策划也遵循这一流程。如果搜索无结果、结果被截断或工具声明不完整，插件会暂停工作流选择。
 
@@ -78,6 +78,7 @@ agy plugin list
 - [可灵 AI](skills/kling-ai/SKILL.md)：请求路由、主体库、动作库、上传、灵感值、任务和账号切换。
 - [图片生成](skills/kling-ai-generate-image/SKILL.md)：提示词、文生图、参考图编辑，以及账号支持时的可灵图片 4.0 连续组图。
 - [视频生成](skills/kling-ai-generate-video/SKILL.md)：提示词与分镜、可灵 4.0 / Flash 模型选择、HDR、多模态参考和动作控制。
+- [音频生成与编辑](skills/kling-ai-generate-audio/SKILL.md) 支持对白、音效与音乐提示词，绑定音色，编辑专业作品，以及按需下载 MP3、WAV 或四轨 ZIP。
 
 ## 更多提示词
 
@@ -102,10 +103,10 @@ npm test
 agy plugin validate --strict .
 ```
 
-`npm test` 检查 Antigravity 元数据与推荐提示词、版本一致性、PNG 图标、国内版 `serverUrl`、三个 Skill 的标识、包内链接，以及是否混入 Claude 专用指令。`agy plugin validate --strict .` 检查 Antigravity CLI 是否识别插件清单、Skills 和 MCP 配置。
+`npm test` 检查 Antigravity 元数据与推荐提示词、版本一致性、PNG 图标、国内版 `serverUrl`、四个 Skill 的标识、包内链接，以及是否混入 Claude 专用指令。`agy plugin validate --strict .` 检查 Antigravity CLI 是否识别插件清单、Skills 和 MCP 配置。
 
-人工验收时，在 Antigravity 安装并授权国内版账号，检查三个 Skill 和可灵工具，执行模型、灵感值、主体的只读查询。随后准备一段 5 秒的可灵 4.0 视频，核对设置，在余额充足并明确批准后提交，确认任务成功且视频可播放。若实时模型支持 HDR，核对确认信息中的 HDR 和兼容分辨率。再次查询同一任务，确认只获取原任务状态。
+人工验收时，在 Antigravity 安装并授权国内版账号，检查四个 Skill 和可灵工具，执行模型、灵感值、主体的只读查询。随后准备一段 5 秒的可灵 4.0 视频，核对设置，在余额充足并明确批准后提交，确认任务成功且视频可播放。若实时模型支持 HDR，核对确认信息中的 HDR 和兼容分辨率。再次查询同一任务，确认只获取原任务状态。
 
 ## 来源与格式
 
-本分支基于国际版 `main`，参考 [可灵国内版 Claude 插件](https://github.com/klingai-tech/claude-plugin-cn) 调整服务区域与说明，保留 Antigravity 的原生配置和工作流。版本为 1.4.1，采用 [Antigravity 插件格式](https://antigravity.google/docs/build-plugins/) 和 [原生 MCP 配置](https://antigravity.google/docs/mcp/)，以 MIT 协议开源。
+本分支基于国际版 `main`，参考 [可灵国内版 Claude 插件](https://github.com/klingai-tech/claude-plugin-cn) 调整服务区域与说明，保留 Antigravity 的原生配置和工作流。版本为 1.5.0，采用 [Antigravity 插件格式](https://antigravity.google/docs/build-plugins/) 和 [原生 MCP 配置](https://antigravity.google/docs/mcp/)，以 MIT 协议开源。

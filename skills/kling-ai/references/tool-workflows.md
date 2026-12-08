@@ -4,8 +4,8 @@
 
 1. Use the plugin's single `kling-ai` connection at `https://klingai.com/mcp/plugin` and follow [capability discovery](capability-discovery.md), including all tool-list pages and relevant new entry points.
 2. Create or reuse the objective's UUIDv7 `taskTraceId`, reuse the successful `who_am_i` response for this preparation, and apply [model parameters](model-parameters.md) to the selected tool/model pair. Video selection follows [video routing](../../kling-ai-generate-video/references/model-routing.md), including `omni_ref_video` when available. Refresh capability data when invalidated, not just because another reference was loaded.
-3. For Elements, motion-library selections, or local media, follow [asset workflows](asset-workflows.md). A library operation does not authorize generation. Do not silently fall back to text-only generation if a required reference is unavailable.
-4. Show the final mode, model, prompt summary, resolution, duration when applicable, aspect ratio, output count, and reference roles. Include live-required billing disclosures, including per-second billing and input video duration when applicable. Describe shot controls only as declared by the model, without inferring the actual number of cuts. Obtain explicit approval under the core Skill's billing rule.
+3. For Elements, voices, motion-library selections, or local media, follow [asset workflows](asset-workflows.md). A library operation does not authorize generation. Do not silently fall back to text-only generation if a required reference is unavailable.
+4. Show the final mode, model, prompt summary, resolution, duration when applicable, aspect ratio, output count, and reference roles (including bound voice IDs/names and `source_work` for audio edits). Include live-required billing disclosures, including per-second billing and input video duration when applicable. Describe shot controls only as declared by the model, without inferring the actual number of cuts. Obtain explicit approval under the core Skill's billing rule.
 5. Validate the actual payload against the [MCP contract](mcp-contract.md). Immediately before submission, call `query_membership_and_credits` on the same connection. If no current balance is available, preserve the request and explain that the balance could not be confirmed. If the balance is zero or negative, the provider reports insufficient credits, or a live estimate for these settings exceeds the balance, follow [the resume workflow](#resuming-after-insufficient-credits). Submit only after the balance check permits it. A positive balance with no live estimate does not guarantee coverage.
 6. Call the selected generation tool once and preserve its returned `generationId` and status. Follow [task status refresh](#task-status-refresh) for the result.
 7. Apply the [core Skill's result rules](../SKILL.md#generation-and-results) to terminal results. Without a rendered App, include the task number, text fallback, and one primary media link per usable requested result.
@@ -29,6 +29,8 @@
 - Task status: call `query_tasks` once with a known `generationId`; do not start long-running polling for a direct status request.
 - Model capabilities: call `who_am_i` without creating a task.
 - Motion library: call `motion_library_list`; do not call `motion_control` merely to browse.
+- Voice library: call `voice_list` (with optional `type` to filter official voices); do not call `text_to_audio` or `audio_edit` merely to browse voices.
+- Audio format / stem download: call `query_tasks` with `{generationId, download: {workRef, format}}` (`"MP3"` or `"WAV"`) using the latest `workRef` from `query_tasks`. Request one format at a time per work to avoid concurrent download lock errors.
 - Subject library: use `element_list` and `element_get` to resolve real subjects and resource types.
 
 ## State changes
