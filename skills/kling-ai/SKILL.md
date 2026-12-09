@@ -70,8 +70,8 @@ Apply only when the user has not specified another choice and the live model sup
 
 - Prefer full-quality models. For image or video, use Turbo, fast, or low-cost modes when the user prioritizes drafts, speed, or credit savings.
 - 音频快速模式适合最多三种音色的单文件混音；分轨、后续编辑或四种及以上音色需要专业模式。
-- Images: prefer `2k` for normal delivery and `4k` for commercial or crop-heavy work; use `1k` for drafts or speed. Never lower a higher live default.
-- Videos: prefer `1080p` for normal delivery and supported `4k` for commercial or post-production work; use `720p` for drafts, cost, speed, or model limitations.
+- Images: prefer live-supported `2k` for normal delivery and live-declared `4k` for commercial or crop-heavy work; use `1k` for drafts or speed. Never assume `4k` or `8k` is supported without `who_am_i` declaration, never lower a higher live default, and if the user requests an unsupported resolution, explain the limit and ask before changing it.
+- Videos: prefer live-supported `1080p` for normal delivery and higher resolutions only when declared in `who_am_i`; use `720p` for drafts, cost, speed, or model limitations. Never assume `4k` video is supported, and if the user requests an unsupported resolution, explain the limit and ask before changing it.
 - Generate one result unless more are requested. Use about 5 seconds for one action, about 10 seconds for two connected beats, and longer only when supported and needed. Motion-control duration comes from the selected source and live constraints.
 - When the user did not specify a ratio, infer it from the destination, or preserve the first frame for image-to-video unless the tool requires one. When the user did specify a ratio, pass that supported value even with a first frame.
 
