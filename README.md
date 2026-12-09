@@ -64,15 +64,17 @@ If Kling is missing, check that the plugin is enabled under **Customizations →
 
 ## Skills
 
-- [Kling AI](skills/kling-ai/SKILL.md): routing, subjects, motion library, uploads, credits, tasks, and account switching.
+- [Kling AI](skills/kling-ai/SKILL.md): routing, subjects, voice library, motion library, uploads, credits, tasks, audio stem downloads, and account switching.
 - [Image generation](skills/kling-ai-generate-image/SKILL.md): prompt writing, image creation and reference editing, including Kling Image 4.0 Series Mode when available.
-- [Video generation](skills/kling-ai-generate-video/SKILL.md): prompts and storyboards, Kling 4.0 and Kling 4.0 Flash model selection, HDR, multimodal references, and motion control.
+- [Video generation](skills/kling-ai-generate-video/SKILL.md): prompts and storyboards, Kling 4.0 and Kling 4.0 Flash model selection, HDR, multimodal references (including `VOICE_ID` audio inputs where declared), and motion control.
+- [Audio generation](skills/kling-ai-generate-audio/SKILL.md): Kling Audio 1.0 text-to-audio (`fast` and `pro`), professional `audio_edit`, voice slot binding, and MP3/WAV single-file or four-track stem ZIP downloads (rolling out gradually by account).
 
 ## More prompts
 
 - **Image** — “Prepare a Kling Image 4.0 product photo of a ceramic mug on a wooden table in soft morning light. Show me the settings before generating.”
 - **Reference video** — “With Kling AI, use my attached photo as the opening frame for a five-second video. Keep the subject in frame as the camera moves closer and ask me to approve before generating.”
 - **HDR video** — “Prepare a five-second, 1080p HDR video with Kling 4.0. Neon signs reflect off a rain-soaked street as the camera slowly moves forward. Show me the settings before generating.”
+- **Multi-track audio** — “Browse my Kling voice library, then prepare a Kling Audio 1.0 pro-mode radio intro with gentle piano music so I can download the four-track stem ZIP.”
 - **Reusable subjects** — “List my Kling Elements and show me the details of the one I select.”
 - **Task status** — “Check Kling generation ID `<generation-id>` and show me the result when it is ready.”
 
@@ -89,10 +91,10 @@ npm test
 agy plugin validate --strict .
 ```
 
-`npm test` checks the Antigravity manifest and starter prompts, version agreement, bundled PNG logo, `serverUrl` connection, three Skill identities, packaged links, and absence of Claude-only commands. `agy plugin validate --strict .` checks that the Antigravity CLI recognizes the manifest, Skills, and MCP configuration.
+`npm test` checks the Antigravity manifest and starter prompts, version agreement, bundled PNG logo, `serverUrl` connection, four Skill identities, packaged links, and absence of Claude-only commands. `agy plugin validate --strict .` checks that the Antigravity CLI recognizes the manifest, Skills, and MCP configuration.
 
-In Antigravity, install the plugin, authenticate, inspect the three Skills and Kling tools, and run read-only model, credit, and Element queries. Then request a five-second Kling 4.0 video, inspect the confirmation, approve with sufficient credits, and verify terminal task success and playable output. If the live model offers HDR, verify that the confirmation includes HDR and a compatible resolution. Repeat the task-status query to check that it only retrieves the original task.
+In Antigravity, install the plugin, authenticate, inspect the four Skills and Kling tools, and run read-only model, credit, and Element queries. Then request a five-second Kling 4.0 video, inspect the confirmation, approve with sufficient credits, and verify terminal task success and playable output. If the live model offers HDR, verify that the confirmation includes HDR and a compatible resolution. Repeat the task-status query to check that it only retrieves the original task.
 
 ## Source and format
 
-The Skills track [Kling AI for Claude Code at `ed12ef8`](https://github.com/klingai-tech/claude-plugin/tree/ed12ef8524580c07d53aabde8eb8fd11dccf65ff/skills). Version 1.4.1 uses the [Antigravity plugin format](https://antigravity.google/docs/build-plugins/) and [native MCP configuration](https://antigravity.google/docs/mcp/). MIT license.
+The Skills track [Kling AI for Claude Code at `ed12ef8`](https://github.com/klingai-tech/claude-plugin/tree/ed12ef8524580c07d53aabde8eb8fd11dccf65ff/skills). Version 1.5.0 uses the [Antigravity plugin format](https://antigravity.google/docs/build-plugins/) and [native MCP configuration](https://antigravity.google/docs/mcp/). MIT license.
