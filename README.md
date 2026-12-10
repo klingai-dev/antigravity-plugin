@@ -62,6 +62,16 @@ Generation uses your Kling credits. Review the model, duration, resolution, and 
 
 If Kling is missing, check that the plugin is enabled under **Customizations → Installed** or run `agy plugin list` in your terminal. If Kling is listed but disconnected, reopen its authentication flow and confirm you signed in with your Global account.
 
+### Gemini CLI
+
+This repository also provides the official Gemini CLI extension for Kling AI Global via [`gemini-extension.json`](gemini-extension.json). Install it in your terminal:
+
+```bash
+gemini extensions install https://github.com/klingai-dev/antigravity-plugin
+```
+
+Start Gemini CLI, then run `/mcp auth kling-ai-global-plugin` to authorize your Global account. Run `/mcp` to check the connection. Generation uses credits from the Global account. For China accounts, install from the `cn` branch (`gemini extensions install https://github.com/klingai-dev/antigravity-plugin --ref cn`).
+
 ## Skills
 
 - [Kling AI](skills/kling-ai/SKILL.md): routing, subjects, voice library, motion library, uploads, credits, tasks, audio stem downloads, and account switching.
