@@ -11,6 +11,7 @@ const json = (path) => JSON.parse(read(path));
 const pkg = json("package.json");
 const plugin = json("plugin.json");
 const mcp = json("mcp_config.json");
+const gemini = json("gemini-extension.json");
 // Validate the metadata requested by Antigravity QA, not just the minimal manifest.
 assert.deepEqual(Object.keys(plugin).sort(), [
   "$schema", "name", "displayName", "version", "description", "logo", "suggestedPrompts", "author",
@@ -37,6 +38,13 @@ assert.ok(
   "suggestedPrompts must contain one to three nonblank strings",
 );
 assert.deepEqual(mcp, { mcpServers: { "kling-ai": { serverUrl: "https://klingai.com/mcp/plugin" } } });
+assert.equal(gemini.name, "kling-ai-cn", "gemini-extension name");
+assert.equal(gemini.version, pkg.version, "gemini-extension/package version mismatch");
+const geminiServers = Object.values(gemini.mcpServers ?? {});
+assert.equal(geminiServers.length, 1, "gemini-extension must define one MCP server");
+assert.equal(geminiServers[0].url, "https://klingai.com/mcp/plugin", "China Gemini MCP endpoint must match");
+assert.equal(geminiServers[0].type, "http", "gemini-extension MCP type");
+assert.equal(geminiServers[0].authProviderType, "dynamic_discovery", "gemini-extension authProviderType");
 
 const skills = ["kling-ai", "kling-ai-generate-image", "kling-ai-generate-video", "kling-ai-generate-audio"];
 for (const name of skills) {
@@ -47,7 +55,7 @@ for (const name of skills) {
 }
 
 const publicFiles = new Set([
-  "plugin.json", "mcp_config.json", "README.md", "LICENSE", "assets/kling-logo.png",
+  "plugin.json", "mcp_config.json", "gemini-extension.json", "README.md", "LICENSE", "assets/kling-logo.png",
 ]);
 function collect(directory) {
   for (const name of readdirSync(join(root, directory))) {

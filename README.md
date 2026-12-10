@@ -73,6 +73,16 @@ agy plugin list
 
 若找不到插件，请检查 **Customizations → Installed** 或运行 `agy plugin list`。若服务已列出但未连接，请重新授权并确认使用的是国内版账号。
 
+### Gemini CLI
+
+本仓库 `cn` 分支同时提供可灵国内版的 Gemini CLI 官方扩展（[`gemini-extension.json`](gemini-extension.json)）。在终端运行：
+
+```bash
+gemini extensions install https://github.com/klingai-dev/antigravity-plugin --ref cn
+```
+
+在 Gemini CLI 中运行 `/mcp auth kling-ai-china-plugin`，用可灵国内版账号授权，再运行 `/mcp list` 查看连接状态。生成图片、视频或音频会消耗该账号的灵感值。国际版账号请安装 `main` 分支（`gemini extensions install https://github.com/klingai-dev/antigravity-plugin`）。
+
 ## 内置 Skills
 
 - [可灵 AI](skills/kling-ai/SKILL.md)：请求路由、主体库、动作库、上传、灵感值、任务和账号切换。

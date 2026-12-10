@@ -9,7 +9,7 @@ const root = new URL("../", import.meta.url);
 function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(), "antigravity-plugin-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  for (const file of ["plugin.json", "mcp_config.json", "package.json", "README.md", "LICENSE", "assets", "skills", "scripts"]) {
+  for (const file of ["plugin.json", "mcp_config.json", "gemini-extension.json", "package.json", "README.md", "LICENSE", "assets", "skills", "scripts"]) {
     cpSync(new URL(file, root), join(dir, file), { recursive: true });
   }
   return dir;
@@ -44,6 +44,8 @@ for (const [name, path, change, diagnostic] of [
   ["invalid keywords", "plugin.json", editManifest(p => { p.keywords = []; }), "keywords"],
   ["invalid PNG logo", "assets/kling-logo.png", () => "not a PNG", "invalid PNG logo"],
   ["legacy MCP URL field", "mcp_config.json", s => s.replace('"serverUrl"', '"url"'), "serverUrl"],
+  ["mismatched Gemini extension version", "gemini-extension.json", editManifest(g => { g.version = "2.0.0"; }), "gemini-extension/package version mismatch"],
+  ["wrong Gemini MCP endpoint", "gemini-extension.json", editManifest(g => { Object.values(g.mcpServers)[0].url = "https://example.invalid/mcp"; }), "China Gemini MCP endpoint must match"],
   ["Claude-only instructions", "skills/kling-ai/SKILL.md", s => s + "\nRun /reload-plugins\n", "Claude-specific instruction"],
   ["Claude-only tool discovery", "skills/kling-ai-generate-video/SKILL.md", s => s + "\nUse `ToolSearch`.\n", "Claude-specific instruction"],
   ["missing reference", "skills/kling-ai/SKILL.md", s => s + "\n[Missing](missing.md)\n", "missing or unpackaged link"],
