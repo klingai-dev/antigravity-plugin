@@ -5,7 +5,7 @@ description: Write Kling AI / 可灵 video prompts and storyboards, prepare vide
 
 # Kling AI video generation
 
-Before using the creative rules below, follow [creative workflow routing](../kling-ai/references/workflow-routing.md), including prompt-only work and direct Skill invocation. Continue an existing route without rediscovery. A selected remote package owns the objective; stop using bundled creative guidance and follow its entry and required files. On `direct`, preserve the original prompt/settings and use execution checks only. Apply the creative defaults below only on `bundled`. Incomplete tool discovery or catalog/read failure blocks automatic local fallback.
+If asked to skip workflows and only return the original text, preserve every character and space. Use no tools and add no labels, quotes or commentary. Before using the creative rules below, follow [creative workflow routing](../kling-ai/references/workflow-routing.md), including prompt-only work and direct Skill invocation. Continue an existing route without rediscovery. A selected remote package owns the objective; stop using bundled creative guidance and follow its entry and required files. On `direct`, preserve the original prompt/settings and use execution checks only. Apply the creative defaults below only on `bundled`. Incomplete tool discovery or catalog/read failure blocks automatic local fallback.
 
 
 Deliver the user's current step. Use the execution workflow only when preparing or submitting generation. The [core Kling Skill](../kling-ai/SKILL.md) owns OAuth, billing, task identity and result handling.
@@ -43,7 +43,7 @@ Read [scene patterns](references/scene-patterns.md) when product, advertising, s
 
 ## Quality defaults
 
-- Prefer live-supported `1080p` for normal delivery, and use higher resolutions only when declared by `who_am_i` for the selected pair. Do not assume `4k` video is supported; if the user requests an unsupported resolution such as `4k`, explain the limit and ask before changing resolution—never silently downgrade. Use `720p` for drafts, speed, credit savings, or model limitations. Never lower a higher live default.
+- Use `1080p` for normal delivery when supported, even if the model defaults higher. Use `720p` for drafts, speed, cost savings or model limits. Use `4k` only when the user explicitly requests or approves that resolution and `who_am_i` supports it. Explain unsupported settings and ask before changing them.
 - Use about 5 seconds for one action or shot, about 10 seconds for dialogue, a complete product action, or two connected beats, and longer only when supported and narratively necessary.
 - Honor the user's explicit duration, ratio, resolution and count before applying defaults. For text-to-video with no requested ratio, infer it from the destination. For image-to-video with no requested ratio, preserve the first-frame composition unless the tool requires a ratio. An explicitly requested ratio must be passed when supported, even with a first frame.
 - Use one primary camera movement in a five-second shot. Use multiple shots only when location, time, scale, or information state changes.
