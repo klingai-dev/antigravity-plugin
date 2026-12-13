@@ -57,6 +57,8 @@ agy plugin list
 
 从国际版迁移时，请先通过原连接查询尚未完成的任务，再断开原 OAuth 会话、安装国内版插件并重新授权。不要假设国际版的任务和灵感值会转移到国内版。
 
+如只使用远程 MCP，可[按账号区域查看 Antigravity 的 mcp_config.json 示例](https://klingai-developers.github.io/kling-ai-mcp/antigravity-zh.html)。插件已启用时，直接检查授权即可。
+
 ### 3. 检查连接并开始创作
 
 在 Antigravity 中先发送只读查询：
