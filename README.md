@@ -48,6 +48,8 @@ Sign in to your Kling AI Global account in the browser and approve access. If An
 
 The plugin already configures `https://kling.ai/mcp/plugin` in [`mcp_config.json`](mcp_config.json). OAuth handles sign-in without an API key. If you already connected Kling manually, keep just one Kling connection active. [Kling MCP & CLI guide](https://kling.ai/app/mcp/guide) · [Antigravity MCP authentication](https://antigravity.google/docs/mcp/#authenticate-a-server)
 
+For a manual MCP connection, [check the Antigravity mcp_config.json example for your region](https://klingai-developers.github.io/kling-ai-mcp/antigravity.html). If you use the plugin, go straight to the connection check.
+
 ### 3. Verify the connection and create something
 
 Start a chat in Antigravity and try this read-only check.
