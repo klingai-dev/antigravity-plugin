@@ -76,7 +76,7 @@ Start Gemini CLI, then run `/mcp auth kling-ai-global-plugin` to authorize your 
 
 - [Kling AI](skills/kling-ai/SKILL.md): routing, subjects, voice library, motion library, uploads, credits, tasks, audio stem downloads, and account switching.
 - [Image generation](skills/kling-ai-generate-image/SKILL.md): prompt writing, image creation and reference editing, including Kling Image 4.0 Series Mode when available.
-- [Video generation](skills/kling-ai-generate-video/SKILL.md): prompts and storyboards, Kling 4.0 and Kling 4.0 Flash model selection, HDR, multimodal references (including `VOICE_ID` audio inputs where declared), and motion control.
+- [Video generation](skills/kling-ai-generate-video/SKILL.md): prompts and storyboards, Kling 4.5 Preview (`kling-video-v4_5_preview`, 3–45s, active member default `1080p` + `30s`, plus 480p-to-1080p `draft_to_final_video` upgrades), Kling 4.0 and Kling 4.0 Flash model selection, HDR, multimodal references and video modification (`omni_ref_video`, including `VOICE_ID` audio inputs where declared), and motion control.
 - [Audio generation](skills/kling-ai-generate-audio/SKILL.md): Kling Audio 1.0 text-to-audio (`fast` and `pro`), professional `audio_edit`, voice slot binding, and MP3/WAV single-file or four-track stem ZIP downloads (rolling out gradually by account).
 
 ## More prompts
@@ -88,7 +88,7 @@ Start Gemini CLI, then run `/mcp auth kling-ai-global-plugin` to authorize your 
 - **Reusable subjects** — “List my Kling Elements and show me the details of the one I select.”
 - **Task status** — “Check Kling generation ID `<generation-id>` and show me the result when it is ready.”
 
-The available models, reference media, and settings depend on your account and the selected model. If you choose to prioritize speed or credit savings, ask for Kling 4.0 Flash when it is available for your task.
+The available models, reference media, and settings depend on your account's live `who_am_i` response, membership tier (`query_membership_and_credits`), and the selected model: `kling-video-v4_5_preview` and `draft_to_final_video` may not appear in `who_am_i` for some accounts or may appear in `who_am_i` while requiring an active Kling membership (`AUTH.MembershipNeed`). When no remote workflow is active and you leave the video model open, active Kling members whose live `who_am_i` includes `kling-video-v4_5_preview` default to Kling 4.5 Preview (`1080p`, `30s`) for pure text-to-video and single-first-frame or first+tail-frame image-to-video (`first_image` required), and default to Kling 4.0 for multi-image, video, audio/voice, or Element references, intermediate keyframes, HDR, or video modification (`480p` drafts upgrade to `1080p` via `draft_to_final_video` first). Accounts that do not support `kling-video-v4_5_preview` automatically fall back to a compatible model in live `who_am_i` (such as Kling 4.0 or Kling 4.0 Flash) when the model is unspecified, or present two options—upgrade on `https://kling.ai/app/membership/membership-plan?r=26` or confirm a downgrade to an available model—when 4.5 Preview, `31`–`45`s duration, or `draft_to_final_video` is explicitly requested. If you choose to prioritize speed or credit savings, ask for Kling 4.0 Flash (or an explicit `480p` draft on Kling 4.5 Preview for members) when available for your task.
 
 ## Data handling
 
