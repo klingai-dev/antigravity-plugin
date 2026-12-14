@@ -87,7 +87,7 @@ gemini extensions install https://github.com/klingai-dev/antigravity-plugin --re
 
 - [可灵 AI](skills/kling-ai/SKILL.md)：请求路由、主体库、动作库、上传、灵感值、任务和账号切换。
 - [图片生成](skills/kling-ai-generate-image/SKILL.md)：提示词、文生图、参考图编辑，以及账号支持时的可灵图片 4.0 连续组图。
-- [视频生成](skills/kling-ai-generate-video/SKILL.md)：提示词与分镜、可灵 4.0 / Flash 模型选择、HDR、多模态参考和动作控制。
+- [视频生成](skills/kling-ai-generate-video/SKILL.md)：提示词与分镜、可灵 4.5 Preview（`kling-video-v4_5_preview`，3–45 秒，会员默认 `1080p` + `30s`，支持 `draft_to_final_video` 将 480p 草稿升级为 1080p 正片）与可灵 4.0 / Flash 模型选择、HDR、多模态参考与视频修改（`omni_ref_video`）以及动作控制。
 - [音频生成与编辑](skills/kling-ai-generate-audio/SKILL.md) 支持对白、音效与音乐提示词，绑定音色，编辑专业作品，以及按需下载 MP3、WAV 或四轨 ZIP。
 
 ## 更多提示词
@@ -98,7 +98,7 @@ gemini extensions install https://github.com/klingai-dev/antigravity-plugin --re
 - **主体复用**：“列出我的可灵主体，等我选择后再查看详情。”
 - **任务查询**：“查询可灵任务 `<generation-id>`，完成后给我结果。”
 
-可用模型、参考素材类型和参数以当前账号的实时服务返回为准。需要优先考虑速度或灵感值消耗时，可要求使用当前任务支持的可灵 4.0 Flash。
+可用模型、参考素材类型和参数严格以当前账号的实时 `who_am_i` 与会员状态（`query_membership_and_credits`）返回为准：部分账号在 `who_am_i` 中可能不展示 `kling-video-v4_5_preview`（或 `draft_to_final_video`），也有部分非会员账号在 `who_am_i` 中可见但调用需要有效会员（`AUTH.MembershipNeed`）。在未命中远程创作工作流且未指定视频模型时：若当前账号为可灵有效会员且实时 `who_am_i` 包含 `kling-video-v4_5_preview`，在纯文生视频及单首帧/首尾帧图生视频（必填 `first_image`）场景默认选用可灵 4.5 Preview（`1080p` + `30s`），在多图、视频、音频/音色、主体参考、中间关键帧、HDR 或视频修改场景默认选用可灵 4.0（`480p` 草稿需先通过 `draft_to_final_video` 升级为 `1080p` 正片，且修改仅支持短边 `>= 700px`、`<= 30s` 视频）；若当前账号不支持 `kling-video-v4_5_preview`（`who_am_i` 未返回或非会员），未指定模型时会自动回退至该账号实时 `who_am_i` 可用的兼容模型（如可灵 4.0 或可灵 4.0 Flash）并在方案中说明；若显式请求可灵 4.5 Preview、`31`–`45` 秒单条视频或草稿转正片但当前账号不支持，插件不会静默替换模型，而是说明会员要求并提供两种选择：（1）前往可灵官方会员页（优先使用 MCP 返回的官方动态链接，或访问 `https://klingai.com/app/membership/membership-plan?r=26`）开通/升级会员后在当前会话继续，或（2）确认降级改用当前账号可用的模型（如可灵 4.0 最高 `30s`/`1080p` 或可灵 4.0 Flash 最高 `20s`/`720p`）。需要优先考虑速度或灵感值消耗时，可要求使用当前任务支持的可灵 4.0 Flash（会员也可显式指定可灵 4.5 Preview 的 `480p` 草稿预览）。
 
 ## 国内版服务政策与数据流
 
