@@ -56,7 +56,7 @@ Start a chat in Antigravity and try this read-only check.
 
 Once Antigravity returns your models and balance, try a generation prompt.
 
-> Prepare a five-second video of waves breaking against a rocky coast at sunrise with Kling 4.0. Show me the settings and wait for my approval before generating.
+> Prepare a 30-second, 1080p video of waves breaking against a rocky coast at sunrise with Kling 4.5 Preview. Show me the settings and wait for my approval before generating (or offer membership upgrade / Kling 4.0 downgrade options if unavailable on my account).
 
 Generation uses your Kling credits. Review the model, duration, resolution, and any credit estimate before approving. Kling returns a generation ID that you can use to check progress later. When the task succeeds, open the result in Antigravity or follow the media link it returns.
 
@@ -82,6 +82,7 @@ Start Gemini CLI, then run `/mcp auth kling-ai-global-plugin` to authorize your 
 ## More prompts
 
 - **Image** — “Prepare a Kling Image 4.0 product photo of a ceramic mug on a wooden table in soft morning light. Show me the settings before generating.”
+- **Kling 4.5 Preview video (members)** — “Use Kling 4.5 Preview to generate a 30-second, 1080p cinematic video of a mech warrior slamming down from height as a shockwave scatters rubble. Show me the settings before generating.”
 - **Reference video** — “With Kling AI, use my attached photo as the opening frame for a five-second video. Keep the subject in frame as the camera moves closer and ask me to approve before generating.”
 - **HDR video** — “Prepare a five-second, 1080p HDR video with Kling 4.0. Neon signs reflect off a rain-soaked street as the camera slowly moves forward. Show me the settings before generating.”
 - **Multi-track audio** — “Browse my Kling voice library, then prepare a Kling Audio 1.0 pro-mode radio intro with gentle piano music so I can download the four-track stem ZIP.”

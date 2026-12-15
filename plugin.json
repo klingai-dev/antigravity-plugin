@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "kling-ai",
   "displayName": "Kling AI",
-  "version": "1.6.0",
-  "description": "Create and edit images with Kling Image 4.0, generate Kling 4.0 and Flash videos with supported HDR settings, generate and edit audio with Kling Audio 1.0, manage voices and Elements, and track tasks.",
+  "version": "1.6.1",
+  "description": "Create and edit images with Kling Image 4.0, generate Kling 4.5 Preview, Kling 4.0, and Flash videos, generate and edit audio with Kling Audio 1.0, manage voices and Elements, and track tasks.",
   "logo": "./assets/kling-logo.png",
   "suggestedPrompts": [
     "Prepare a Kling Audio 1.0 prompt for a warm radio intro with soft rain ambience. Deliver the prompt only.",
     "Prepare a Kling Image 4.0 product photo of a ceramic mug in soft morning light. Show me the settings before generating.",
-    "Prepare a 5-second 1080p HDR video with Kling 4.0 of neon reflecting on a rain-soaked street. Show me the settings and wait for approval."
+    "Prepare a 30-second 1080p video with Kling 4.5 Preview of neon reflecting on a rain-soaked street. Show me the settings and wait for approval."
   ],
   "author": {
     "name": "Kling AI",
