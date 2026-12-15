@@ -5,7 +5,7 @@
 **English**
 
 - Use Kling Image 4.0 to generate a series of three images in one request. Show the same red panda in a vintage spacesuit exiting a space station through an airlock, drifting past a porthole, and turning to look at the blue Earth. Keep the panda's appearance and spacesuit consistent across all three images.
-- Use Kling 4.0 to generate a 20-second cinematic video. A mech warrior drops from high above and slams into the ground. The shockwave instantly sends rubble and dust flying as the camera pushes in fast to emphasize the impact.
+- Use Kling 4.5 Preview to generate a 30-second, 1080p cinematic video. A mech warrior drops from high above and slams into the ground. The shockwave instantly sends rubble and dust flying as the camera pushes in fast to emphasize the impact.
 - Use Kling 4.0 Flash to create a 20-second, 720p video with my sneaker product photo as the first frame. Have the camera slowly orbit the shoe and hold on a close-up of the upper.
 - Open my Kling AI motion library and show me previews of my saved motions. After I pick one, use a compatible motion control model to apply it to the subject image I provided and generate a video.
 - Use Kling AI to create my first reusable Element named “Xiaobai” from the front and side views of my character, so I can keep the character consistent in future projects.
@@ -13,10 +13,12 @@
 **简体中文**
 
 - 使用可灵图片 4.0 一次生成 3 张连续组图。让同一只身穿复古宇航服的小熊猫依次从空间站出舱、掠过舷窗、转身望向蓝色地球
-- 使用可灵 4.0 生成一段 20 秒电影感视频：机甲战士从高空重砸地面，冲击波瞬间震开碎石与尘雾，镜头快速推近，充满力量感
+- 使用可灵 4.5 Preview 生成一段 30 秒、1080p 电影感视频：机甲战士从高空重砸地面，冲击波瞬间震开碎石与尘雾，镜头快速推近，充满力量感
 - 使用可灵 4.0 Flash，把我提供的运动鞋商品图作为首帧，生成一段 20 秒、720p 的视频，镜头缓慢绕过鞋身，最后停在鞋面细节上
 - 使用可灵AI查看动作库，预览已保存的动作；选定后，用可用的动作控制模型将该动作应用到我提供的主体图片生成视频
 - 使用可灵AI将我提供的角色正面图和侧面图保存为第一个可复用主体，命名为“小白”，方便后续创作时保持角色一致
+
+可灵 4.5 Preview（及 480p 样片转 1080p 正片 `draft_to_final_video`）仅对有效可灵会员开放（且须在实时 `who_am_i` 中可见）。若当前账号为非会员或实时 `who_am_i` 未返回该模型，不得静默替换模型或盲目提交，须在提交前说明会员要求并提供两种方案供用户选择：（1）前往可灵官网会员页 `https://klingai.com/app/membership/membership-plan?r=26` 开通/升级会员后继续；（2）确认降级改用当前账号实时 `who_am_i` 中可用的模型（如可灵 4.0 `kling-video-v4_0` 最高 30 秒/1080p，或可灵 4.0 Flash `kling-video-v4_0_flash` 最高 20 秒/720p）。
 
 The image series example requires live support from `who_am_i` for Series Mode and the requested image count and resolution together. If a requested resolution such as `4K` or `8K` is unavailable, explain the limit and ask before changing resolution rather than silently downgrading.
 

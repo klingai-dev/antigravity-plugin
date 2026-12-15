@@ -65,7 +65,7 @@ agy plugin list
 
 查询成功后，可以尝试：
 
-> 用可灵 4.0 准备一段 5 秒视频：日出时，海浪拍打岩石海岸。先展示模型和参数，等我确认后再生成。
+> 用可灵 4.5 Preview 准备一段 30 秒、1080p 视频：日出时，海浪拍打岩石海岸。先展示模型和参数，等我确认后再生成（若当前账号非会员或不支持，请按策略提供开通会员或降级方案）。
 
 生成会消耗国内版账号的灵感值。提交前请核对模型、时长、分辨率及服务返回的费用估算。可灵返回任务 ID 后，可在同一会话中查询进度；成功后在 Antigravity 中查看结果，或打开服务返回的媒体链接。
 
@@ -93,6 +93,7 @@ gemini extensions install https://github.com/klingai-dev/antigravity-plugin --re
 ## 更多提示词
 
 - **图片**：“用可灵图片 4.0 准备一张木桌上的陶瓷杯产品图，采用柔和的晨光。生成前先展示设置。”
+- **可灵 4.5 Preview 长视频（会员）**：“使用可灵 4.5 Preview 生成一段 30 秒、1080p 电影感视频：机甲战士从高空重砸地面，冲击波瞬间震开碎石与尘雾，镜头快速推近。生成前先展示设置。”
 - **图生视频**：“用我附上的图片作为首帧，准备一段 5 秒视频。镜头缓慢推近，主体始终留在画面中。生成前等我确认。”
 - **HDR 视频**：“用可灵 4.0 准备一段 5 秒、1080p 的 HDR 视频：雨后街道映着霓虹灯，镜头沿路面缓慢前移。先展示设置。”
 - **主体复用**：“列出我的可灵主体，等我选择后再查看详情。”
@@ -119,4 +120,4 @@ agy plugin validate --strict .
 
 ## 来源与格式
 
-本分支基于国际版 `main`，参考 [可灵国内版 Claude 插件](https://github.com/klingai-tech/claude-plugin-cn) 调整服务区域与说明，保留 Antigravity 的原生配置和工作流。版本为 1.6.0，采用 [Antigravity 插件格式](https://antigravity.google/docs/build-plugins/) 和 [原生 MCP 配置](https://antigravity.google/docs/mcp/)，以 MIT 协议开源。
+本分支基于国际版 `main`，参考 [可灵国内版 Claude 插件](https://github.com/klingai-tech/claude-plugin-cn) 调整服务区域与说明，保留 Antigravity 的原生配置和工作流。版本为 1.6.1，采用 [Antigravity 插件格式](https://antigravity.google/docs/build-plugins/) 和 [原生 MCP 配置](https://antigravity.google/docs/mcp/)，以 MIT 协议开源。

@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "kling-ai-cn",
   "displayName": "Kling AI CN",
-  "version": "1.6.0",
-  "description": "可灵 AI 国内版插件：使用可灵图片 4.0 生成和编辑图片，使用可灵 4.0 与 Flash 生成视频，支持可用的 HDR 设置、主体复用和任务查询，并使用可灵 Audio 1.0 生成音频、编辑专业作品或下载分轨。",
+  "version": "1.6.1",
+  "description": "可灵 AI 国内版插件：使用可灵图片 4.0 生成和编辑图片，使用可灵 4.5 Preview、可灵 4.0 与 Flash 生成视频，支持可用的 HDR 设置、主体复用和任务查询，并使用可灵 Audio 1.0 生成音频、编辑专业作品或下载分轨。",
   "logo": "./assets/kling-logo.png",
   "suggestedPrompts": [
     "用可灵 Audio 1.0 为“欢迎光临”准备旁白和雨声，先给我提示词。",
     "用可灵图片 4.0 准备一张陶瓷杯产品图，采用柔和的晨光。生成前先展示设置，等我确认。",
-    "用可灵 4.0 准备一段 5 秒、1080p 的 HDR 视频：雨后街道映着霓虹灯。先展示设置，等我确认后再生成。"
+    "用可灵 4.5 Preview 准备一段 30 秒、1080p 电影感视频：雨后街道映着霓虹灯，镜头沿路面缓慢前移。先展示设置，等我确认后再生成。"
   ],
   "author": {
     "name": "Kling AI",
