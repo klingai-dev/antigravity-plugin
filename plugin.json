@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "kling-ai",
   "displayName": "Kling AI",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "Create and edit images with Kling Image 4.0, generate Kling 4.5 Preview, Kling 4.0, and Flash videos, generate and edit audio with Kling Audio 1.0, manage voices and Elements, and track tasks.",
   "logo": "./assets/kling-logo.png",
   "suggestedPrompts": [
-    "Prepare a Kling Audio 1.0 prompt for a warm radio intro with soft rain ambience. Deliver the prompt only.",
-    "Prepare a Kling Image 4.0 product photo of a ceramic mug in soft morning light. Show me the settings before generating.",
-    "Prepare a 30-second 1080p video with Kling 4.5 Preview of neon reflecting on a rain-soaked street. Show me the settings and wait for approval."
+    "Use Kling 4.5 Preview to create a cinematic explainer on the ancient Egyptian pyramids with narration, music, and SFX.",
+    "Use Kling 4.5 Preview to turn my uploaded outfit photo into a natural, realistic UGC video in a modern home.",
+    "Use Kling Image 4.0 to create 3 cinematic concept stills for a claymation explainer on Odysseus's journey."
   ],
   "author": {
     "name": "Kling AI",

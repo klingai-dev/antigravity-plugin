@@ -81,9 +81,11 @@ Start Gemini CLI, then run `/mcp auth kling-ai-global-plugin` to authorize your 
 
 ## More prompts
 
-- **Image** — “Prepare a Kling Image 4.0 product photo of a ceramic mug on a wooden table in soft morning light. Show me the settings before generating.”
-- **Kling 4.5 Preview video** — “Use Kling 4.5 Preview to generate a 30-second, 1080p cinematic video of a mech warrior slamming down from height as a shockwave scatters rubble. Show me the settings before generating.”
-- **Reference video** — “With Kling AI, use my attached photo as the opening frame for a five-second video. Keep the subject in frame as the camera moves closer and ask me to approve before generating.”
+- **Text-to-Video (`Kling 4.5 Preview`)** — “Use Kling 4.5 Preview to create a cinematic explainer on the ancient Egyptian pyramids with narration, music, and SFX.”
+- **Image-to-Video UGC (`Kling 4.5 Preview`)** — “Use Kling 4.5 Preview to turn my uploaded outfit photo into a natural, realistic UGC video in a modern home.”
+- **Reference Video (`Kling 4.0 Omni-Ref`)** — “Use Kling 4.0 Omni-Ref with my reference video to recreate the viral Chinese Celestial Palace aesthetic and keep its BGM.”
+- **Elements Story MV (`Kling 4.0 Omni-Ref`)** — “Use Kling 4.0 Omni-Ref with Girl A and Girl B from my Kling Elements to create a cohesive Japanese story music video.”
+- **Image (`Kling Image 4.0`)** — “Use Kling Image 4.0 to create 3 cinematic concept stills for a claymation explainer on Odysseus's journey.”
 - **HDR video** — “Prepare a five-second, 1080p HDR video with Kling 4.0. Neon signs reflect off a rain-soaked street as the camera slowly moves forward. Show me the settings before generating.”
 - **Multi-track audio** — “Browse my Kling voice library, then prepare a Kling Audio 1.0 pro-mode radio intro with gentle piano music so I can download the four-track stem ZIP.”
 - **Reusable subjects** — “List my Kling Elements and show me the details of the one I select.”
