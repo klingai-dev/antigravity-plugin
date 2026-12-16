@@ -65,7 +65,7 @@ agy plugin list
 
 查询成功后，可以尝试：
 
-> 用可灵 4.5 Preview 准备一段 30 秒、1080p 视频：日出时，海浪拍打岩石海岸。先展示模型和参数，等我确认后再生成（若当前账号非会员或不支持，请按策略提供开通会员或降级方案）。
+> 使用可灵 4.5 Preview 生成一条写实电影风的古埃及金字塔知识科普视频，同步生成旁白、背景乐和音效。先展示模型和参数，等我确认后再生成。
 
 生成会消耗国内版账号的灵感值。提交前请核对模型、时长、分辨率及服务返回的费用估算。可灵返回任务 ID 后，可在同一会话中查询进度；成功后在 Antigravity 中查看结果，或打开服务返回的媒体链接。
 
@@ -87,19 +87,21 @@ gemini extensions install https://github.com/klingai-dev/antigravity-plugin --re
 
 - [可灵 AI](skills/kling-ai/SKILL.md)：请求路由、主体库、动作库、上传、灵感值、任务和账号切换。
 - [图片生成](skills/kling-ai-generate-image/SKILL.md)：提示词、文生图、参考图编辑，以及账号支持时的可灵图片 4.0 连续组图。
-- [视频生成](skills/kling-ai-generate-video/SKILL.md)：提示词与分镜、可灵 4.5 Preview（`kling-video-v4_5_preview`，3–45 秒，会员默认 `1080p` + `30s`，支持 `draft_to_final_video` 将 480p 草稿升级为 1080p 正片）与可灵 4.0 / Flash 模型选择、HDR、多模态参考与视频修改（`omni_ref_video`）以及动作控制。
+- [视频生成](skills/kling-ai-generate-video/SKILL.md)：提示词与分镜、可灵 4.5 Preview（`kling-video-v4_5_preview`，会员默认 `1080p` + `30s`、支持 3–45 秒与 `draft_to_final_video` 480p 草稿升级为 1080p 正片，非会员默认 `480p` + `10s`，以实时 `who_am_i` 为准）与可灵 4.0 / Flash 模型选择、HDR、多模态参考与视频修改（`omni_ref_video`）以及动作控制。
 - [音频生成与编辑](skills/kling-ai-generate-audio/SKILL.md) 支持对白、音效与音乐提示词，绑定音色，编辑专业作品，以及按需下载 MP3、WAV 或四轨 ZIP。
 
 ## 更多提示词
 
-- **图片**：“用可灵图片 4.0 准备一张木桌上的陶瓷杯产品图，采用柔和的晨光。生成前先展示设置。”
-- **可灵 4.5 Preview 长视频（会员）**：“使用可灵 4.5 Preview 生成一段 30 秒、1080p 电影感视频：机甲战士从高空重砸地面，冲击波瞬间震开碎石与尘雾，镜头快速推近。生成前先展示设置。”
-- **图生视频**：“用我附上的图片作为首帧，准备一段 5 秒视频。镜头缓慢推近，主体始终留在画面中。生成前等我确认。”
+- **文生视频（可灵 4.5 Preview）**：“使用可灵 4.5 Preview 生成一条写实电影风的古埃及金字塔知识科普视频，同步生成旁白、背景乐和音效。”
+- **图生视频 UGC（可灵 4.5 Preview）**：“使用可灵 4.5 Preview 把我的穿搭图片生成一条自然逼真的电商 UGC 视频，女主在时尚现代的家里展示服装。”
+- **全能参考（视频复刻）**：“使用可灵 4.0 全能参考，参考我提供的视频复刻爆火的中式天宫美学大片，并保留原视频的 BGM。”
+- **全能参考（主体库 MV）**：“使用可灵 4.0 全能参考，调用我主体库里的两个角色制作一条日系双女主剧情 MV 视频，保持角色形象一致。”
+- **概念组图（可灵图片 4.0）**：“使用可灵图片 4.0 生成 3 张爆火中式天宫美学概念组图：云海宫阙、仙雾长阶与金殿日出。”
 - **HDR 视频**：“用可灵 4.0 准备一段 5 秒、1080p 的 HDR 视频：雨后街道映着霓虹灯，镜头沿路面缓慢前移。先展示设置。”
 - **主体复用**：“列出我的可灵主体，等我选择后再查看详情。”
 - **任务查询**：“查询可灵任务 `<generation-id>`，完成后给我结果。”
 
-可用模型、参考素材类型和参数严格以当前账号的实时 `who_am_i` 与会员状态（`query_membership_and_credits`）返回为准：部分账号在 `who_am_i` 中可能不展示 `kling-video-v4_5_preview`（或 `draft_to_final_video`），也有部分非会员账号在 `who_am_i` 中可见但调用需要有效会员（`AUTH.MembershipNeed`）。在未命中远程创作工作流且未指定视频模型时：若当前账号为可灵有效会员且实时 `who_am_i` 包含 `kling-video-v4_5_preview`，在纯文生视频及单首帧/首尾帧图生视频（必填 `first_image`）场景默认选用可灵 4.5 Preview（`1080p` + `30s`），在多图、视频、音频/音色、主体参考、中间关键帧、HDR 或视频修改场景默认选用可灵 4.0（`480p` 草稿需先通过 `draft_to_final_video` 升级为 `1080p` 正片，且修改仅支持短边 `>= 700px`、`<= 30s` 视频）；若当前账号不支持 `kling-video-v4_5_preview`（`who_am_i` 未返回或非会员），未指定模型时会自动回退至该账号实时 `who_am_i` 可用的兼容模型（如可灵 4.0 或可灵 4.0 Flash）并在方案中说明；若显式请求可灵 4.5 Preview、`31`–`45` 秒单条视频或草稿转正片但当前账号不支持，插件不会静默替换模型，而是说明会员要求并提供两种选择：（1）前往可灵官方会员页（优先使用 MCP 返回的官方动态链接，或访问 `https://klingai.com/app/membership/membership-plan?r=26`）开通/升级会员后在当前会话继续，或（2）确认降级改用当前账号可用的模型（如可灵 4.0 最高 `30s`/`1080p` 或可灵 4.0 Flash 最高 `20s`/`720p`）。需要优先考虑速度或灵感值消耗时，可要求使用当前任务支持的可灵 4.0 Flash（会员也可显式指定可灵 4.5 Preview 的 `480p` 草稿预览）。
+可用模型、参考素材类型、默认参数与上限严格以当前账号的实时 `who_am_i.availableModels` 返回为准（服务端权威）——插件不会因为 `query_membership_and_credits` 显示非会员而在本地预拦截 `kling-video-v4_5_preview`。在未命中远程创作工作流且未指定视频模型时：只要当前账号实时 `who_am_i` 包含 `kling-video-v4_5_preview`（会员与非会员均可），在纯文生视频及单首帧/首尾帧图生视频（必填 `first_image`）场景默认选用可灵 4.5 Preview 并沿用实时 `who_am_i` 的默认分辨率与时长（**会员默认 `1080p` + `30s`，非会员默认 `480p` + `10s`**），在多图、视频、音频/音色、主体参考、中间关键帧、HDR 或视频修改场景默认选用可灵 4.0（`480p` 草稿需先通过 `draft_to_final_video` 升级为 `1080p` 正片，且修改仅支持短边 `>= 700px`、`<= 30s` 视频）；若实时 `who_am_i` 未返回 `kling-video-v4_5_preview` 且未指定模型，则自动回退至该账号实时 `who_am_i` 可用的兼容模型（如可灵 4.0 或可灵 4.0 Flash）并在方案中说明。仅当请求的模型或更高档位设置未被实时 `who_am_i` 返回或触发服务端权限限制（如 `who_am_i` 未返回 `kling-video-v4_5_preview`，或非会员显式请求 `1080p`、`30s`/`31`–`45`s 或 `draft_to_final_video` 命中实时上限或 `AUTH.MembershipNeed`）时，插件不会静默替换模型或参数，而是说明账号档位限制并提供两种选择：（1）前往可灵官方会员页（优先使用 MCP 返回的官方动态链接，或访问 `https://klingai.com/app/membership/membership-plan?r=26`）开通/升级会员后在当前会话继续，或（2）使用当前账号实时 `who_am_i` 支持的 `kling-video-v4_5_preview` 参数（如 `480p`/`10s`）或确认改用当前账号可用的模型（如可灵 4.0 最高 `30s`/`1080p` 或可灵 4.0 Flash 最高 `20s`/`720p`）。需要优先考虑速度或灵感值消耗时，可要求使用当前任务支持的可灵 4.0 Flash（或显式指定可灵 4.5 Preview 的 `480p` 草稿预览）。
 
 ## 国内版服务政策与数据流
 
@@ -120,4 +122,4 @@ agy plugin validate --strict .
 
 ## 来源与格式
 
-本分支基于国际版 `main`，参考 [可灵国内版 Claude 插件](https://github.com/klingai-tech/claude-plugin-cn) 调整服务区域与说明，保留 Antigravity 的原生配置和工作流。版本为 1.6.1，采用 [Antigravity 插件格式](https://antigravity.google/docs/build-plugins/) 和 [原生 MCP 配置](https://antigravity.google/docs/mcp/)，以 MIT 协议开源。
+本分支基于国际版 `main`，参考 [可灵国内版 Claude 插件](https://github.com/klingai-tech/claude-plugin-cn) 调整服务区域与说明，保留 Antigravity 的原生配置和工作流。版本为 1.6.2，采用 [Antigravity 插件格式](https://antigravity.google/docs/build-plugins/) 和 [原生 MCP 配置](https://antigravity.google/docs/mcp/)，以 MIT 协议开源。
