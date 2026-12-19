@@ -1,5 +1,7 @@
 # Kling AI for Google Antigravity
 
+> **🔥 Now Supporting Kling 4.5 Preview (Members & Non-Members)** — Single-shot **3–45s cinematic video** with **16K-token prompt adherence**, **native multilingual dialogue, lip-sync, stereo music & SFX**, **480p Draft Mode → 1080p Final upgrade**, **first/last-frame I2V**, and **multi-image reference** (where enabled in live `who_am_i`). Also includes **Kling Image 4.0**, **Kling 4.0 Omni-Ref**, **Kling Audio 1.0**, and **Motion Control**.
+
 Create images, videos, and audio from Antigravity chat with your Kling AI Global account. The plugin includes a connection to Kling's remote MCP server and four Skills for image generation, video generation, audio generation/editing, and managing subjects and tasks.
 
 Creative requests first discover the complete tool declarations and remote workflow catalog, including text-only plans. Search misses, truncated results and incomplete declarations pause routing instead of enabling local fallback.
