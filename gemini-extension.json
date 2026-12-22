@@ -1,6 +1,6 @@
 {
   "name": "kling-ai",
-  "version": "1.6.5",
+  "version": "1.6.6",
   "description": "Official Kling AI Global Plugin for image, video, and audio generation from Gemini CLI.",
   "mcpServers": {
     "kling-ai-global-plugin": {
