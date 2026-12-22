@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "kling-ai-cn",
   "displayName": "Kling AI CN",
-  "version": "1.6.4",
-  "description": "可灵 AI 国内版插件：使用可灵图片 4.0 生成和编辑图片，使用可灵 4.5 Preview、可灵 4.0 与 Flash 生成视频，支持可用的 HDR 设置、主体复用和任务查询，并使用可灵 Audio 1.0 生成音频、编辑专业作品或下载分轨。",
+  "version": "1.6.5",
+  "description": "🔥 支持可灵 4.5 Preview（3–45 秒电影级音画同出、样片转正片、多图参考）— 可灵 AI 国内版插件，一站式创作可灵图片 4.0、可灵 4.5 Preview / 4.0 / Flash 视频（支持可用 HDR）与可灵 Audio 1.0 音频，支持主体复用与动作控制。",
   "logo": "./assets/kling-logo.png",
   "suggestedPrompts": [
     "使用可灵 4.5 Preview 生成一条写实电影风的古埃及金字塔知识科普视频，同步生成旁白、背景乐和音效。",
