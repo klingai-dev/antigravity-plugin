@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "kling-ai",
   "displayName": "Kling AI",
-  "version": "1.6.4",
-  "description": "Create and edit images with Kling Image 4.0, generate Kling 4.5 Preview, Kling 4.0, and Flash videos, generate and edit audio with Kling Audio 1.0, manage voices and Elements, and track tasks.",
+  "version": "1.6.5",
+  "description": "🔥 Kling 4.5 Preview (3–45s cinematic video, native audio, 480p-to-1080p draft upgrade & multi-image ref) — Create images (Kling Image 4.0), videos (Kling 4.5 Preview / 4.0 / 4.0 Flash), and audio (Audio 1.0) with voices, Elements, and motion control.",
   "logo": "./assets/kling-logo.png",
   "suggestedPrompts": [
     "Use Kling 4.5 Preview to create a cinematic explainer on the ancient Egyptian pyramids with narration, music, and SFX.",
