@@ -20,7 +20,7 @@
 ## Task status refresh
 
 - If Antigravity renders the MCP App, let it refresh internally. For a direct status request or a report that a result is missing, query the original `generationId` once and report the current status or usable result.
-- If the App does not render during generation, poll the same `generationId` with `query_tasks` at the provider-permitted interval until success, failure, cancellation, or the turn cannot continue. If the query returns an invalid-resource error and explicitly asks to query the same ID later, allow one more query at the permitted interval during that polling loop. Stop on a repeated error, rate limit, or other query failure.
+- If the App does not render during generation, poll the same `generationId` with `query_tasks` while strictly throttling frequency to avoid rate limits: keep image/audio intervals `>= 5-8s` and **video first check plus every subsequent interval `>= 15s`** (never burst concurrent `query_tasks` across multiple tasks; reuse `element_get` within the session without redundant queries). On `RateLimitExceeded` / 429, wait `>= 20s` before re-checking (stop and report the last confirmed state on repeated rate-limiting). If the query returns an invalid-resource error and explicitly asks to query the same ID later, allow one more query at the interval above during that polling loop. Stop on a repeated error or other query failure.
 - If refresh stops or fails, return the task number and the last confirmed status, such as submitted or processing, and explain that it could not be refreshed. Report the status as unknown only when no status was confirmed. A status refresh never creates another generation.
 
 ## Read-only operations
